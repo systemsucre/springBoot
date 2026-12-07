@@ -1,0 +1,15 @@
+server:
+  port: 9090
+spring:
+  application:
+    name: market-service
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/market_db1
+    username: postgres
+    password: 1234
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    

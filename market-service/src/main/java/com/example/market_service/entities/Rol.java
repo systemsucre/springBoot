@@ -1,0 +1,50 @@
+package com.example.market_service.entities;
+
+import java.util.HashSet;
+import java.util.Set;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Entity
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+@Table(name = "roles")
+public class Rol {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    private Integer id;
+
+    @Column(length = 100, nullable = false, unique = true)
+    private String nombres;
+
+    @Column(length = Integer.MAX_VALUE)
+    private String descripcion;
+
+    @ManyToMany
+    @JoinTable(
+        name = "permiso_role",
+        joinColumns  = @JoinColumn(name = "role_id"),
+        inverseJoinColumns = @JoinColumn(name= "permiso_id")
+        
+    )
+    private Set<Permiso> permisos = new HashSet<>();
+
+
+}
